@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket.IO Test</title>
+</head>
+<body>
+  <h1>Socket.IO Connection Test</h1>
+  <p id="status">Not connected</p>
+
+  <!-- Socket.IO client CDN --> 
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+  <script>
+    // connect to backend
+    const socket = io("http://localhost:8080");
+
+    // when connected
+    socket.on("connect", () => {
+      document.getElementById("status").innerText =
+        "Connected with ID: " + socket.id;
+      console.log("Connected:", socket.id);
+    });
+
+    // when disconnected
+    socket.on("disconnect", () => {
+      document.getElementById("status").innerText = "Disconnected";
+      console.log("Disconnected");
+    });
+  </script>
+</body>
+</html>
